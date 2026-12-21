@@ -5,6 +5,7 @@ create table workspace_experiment_private.administrator (
   fixed boolean primary key default true check (fixed),
   account_id uuid not null unique references auth.users(id) on delete restrict
 );
+alter table workspace_experiment_private.administrator enable row level security;
 revoke all on workspace_experiment_private.administrator from public, anon, authenticated;
 
 create function public.web_workspace_is_admin() returns boolean
